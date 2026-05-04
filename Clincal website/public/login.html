@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="loginPageTitle">MedLogic - تسجيل الدخول</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="auth-theme">
+
+    <div class="auth-top-controls">
+        <button id="theme-toggle-btn" class="lang-toggle-auth">
+            <i id="theme-icon" class="fas fa-moon"></i> <span data-i18n="themeDark">الليلي</span>
+        </button>
+        <button id="lang-toggle-btn" class="lang-toggle-auth">
+            <i class="fas fa-globe"></i> <span id="lang-text">English</span>
+        </button>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-logo">
+            <img src="MedLogic Logo 2.png" alt="MedLogic Logo" class="custom-auth-logo">
+        </div>
+        
+        <h2>MedLogic Clinical</h2>
+        <p data-i18n="loginSubtitle">سجل دخولك للوصول إلى بياناتك الإكلينيكية</p>
+
+        <div id="error-message" class="error-msg"></div>
+
+        <form id="login-form" class="auth-form">
+            <div class="input-group">
+                <input type="email" id="login-email" required placeholder="البريد الإلكتروني" data-i18n-placeholder="emailPlaceholder">
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="login-password" required placeholder="كلمة المرور" data-i18n-placeholder="passwordPlaceholder">
+            </div>
+            
+            <button type="submit" id="login-btn" class="submit-btn" data-i18n="loginBtn">تسجيل الدخول</button>
+        </form>
+
+        <div class="auth-links">
+            <a href="#" id="forgot-password" data-i18n="forgotPassword">هل نسيت كلمة المرور؟</a>
+            <div style="color: var(--text-muted);">
+                <span data-i18n="noAccountText">ليس لديك حساب؟</span> 
+                <a href="signup.html" data-i18n="signupLink">أنشئ حساباً جديداً</a>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/login.js"></script>
+</body>
+</html>

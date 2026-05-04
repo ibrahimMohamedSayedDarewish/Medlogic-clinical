@@ -1,0 +1,623 @@
+/* Add this anywhere in your css/index.css file */
+
+.lang-toggle-btn {
+    background: transparent;
+    border: 1px solid var(--clinical-primary);
+    color: var(--clinical-primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+}
+
+.lang-toggle-btn:hover {
+    background: var(--clinical-primary);
+    color: white;
+}
+
+/* Hide the English subtitles when the whole site is in English */
+html[dir="ltr"] .en-title {
+    display: none;
+}
+/* css/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+:root {
+    --clinical-primary: #0f766e; /* Deep Teal */
+    --clinical-secondary: #0891b2; /* Cyan Blue */
+    --clinical-bg: #f8fafc;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+    --card-border: rgba(226, 232, 240, 0.8);
+    --icon-bg: #f8fafc;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+html.dark-theme {
+    --clinical-bg: #0f172a;
+    --text-dark: #f8fafc;
+    --text-muted: #94a3b8;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --icon-bg: #0f172a;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    --clinical-primary: #14b8a6; /* Brighter teal for dark mode */
+    --clinical-secondary: #0284c7; /* Darker secondary for balanced hero */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body.clinical-theme {
+    background-color: var(--clinical-bg);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.clinical-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--clinical-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-profile-badge {
+    background: #e0f2fe;
+    color: var(--clinical-secondary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.logout-btn {
+    background: none;
+    border: 1px solid #e2e8f0;
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.logout-btn:hover {
+    background: #f1f5f9;
+    color: #ef4444;
+    border-color: #f87171;
+}
+
+/* Hero Section */
+.clinical-hero {
+    background: linear-gradient(135deg, var(--clinical-primary), var(--clinical-secondary));
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 40px;
+    transition: var(--transition);
+}
+
+html.dark-theme .clinical-hero {
+    background: linear-gradient(135deg, #0f766e, #0c4a6e);
+    border-bottom: 1px solid #1e293b;
+    color: #f8fafc;
+}
+
+.hero-schedule-btn {
+    background: white;
+    color: var(--clinical-primary);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: var(--transition);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.hero-schedule-btn:hover {
+    background: #f1f5f9;
+    transform: translateY(-2px);
+}
+
+html.dark-theme .hero-schedule-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+}
+
+html.dark-theme .hero-schedule-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.clinical-hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.clinical-hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Modules Container */
+.modules-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+}
+
+/* Grid Layout */
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* Premium Module Cards */
+.module-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 35px 25px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 240px;
+    z-index: 1;
+}
+
+.module-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(15, 118, 110, 0.08); /* slight primary color shadow */
+    border-color: rgba(15, 118, 110, 0.2);
+}
+
+.card-bg-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, var(--clinical-primary) 0%, transparent 60%);
+    opacity: 0.02;
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.8s ease;
+    z-index: -1;
+}
+
+.module-card:hover .card-bg-glow {
+    opacity: 0.08;
+    transform: rotate(15deg) scale(1.1);
+}
+
+.card-content-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.card-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.3rem;
+    margin: 0 auto 20px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+    background: var(--icon-bg);
+}
+
+.module-card:hover .card-icon {
+    transform: scale(1.1) translateY(-5px) rotate(5deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+}
+
+/* Specific Icon Colors - Premium Gradients */
+.medicine-icon { background: linear-gradient(135deg, #e0f2fe, #bae6fd); color: #0284c7; }
+.surgery-icon { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #dc2626; }
+.forensic-icon { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); color: #9333ea; }
+.vertical-icon { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; }
+
+html.dark-theme .medicine-icon { background: linear-gradient(135deg, #0c4a6e, #0284c7); color: #bae6fd; }
+html.dark-theme .surgery-icon { background: linear-gradient(135deg, #7f1d1d, #dc2626); color: #fecaca; }
+html.dark-theme .forensic-icon { background: linear-gradient(135deg, #4c1d95, #9333ea); color: #e9d5ff; }
+html.dark-theme .vertical-icon { background: linear-gradient(135deg, #064e3b, #059669); color: #d1fae5; }
+
+.card-title {
+    font-size: 1.35rem;
+    color: var(--text-dark);
+    margin-bottom: auto;
+    font-weight: 800;
+    transition: color 0.3s;
+    line-height: 1.4;
+}
+
+.module-card:hover .card-title {
+    color: var(--clinical-primary);
+}
+
+.card-action {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.4s ease;
+}
+
+.module-card:hover .card-action {
+    opacity: 1;
+    transform: translateY(0);
+    color: var(--clinical-primary);
+}
+
+.card-action i {
+    font-size: 0.85rem;
+    transition: transform 0.3s ease;
+}
+
+/* RTL Arrow Animation */
+.module-card:hover .card-action i {
+    transform: translateX(-5px); 
+}
+
+/* LTR Arrow Animation */
+html[dir="ltr"] .module-card:hover .card-action i {
+    transform: translateX(5px);
+}
+
+.en-title {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .clinical-hero {
+        padding: 40px 20px;
+    }
+    .clinical-hero h1 {
+        font-size: 1.8rem;
+    }
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================
+   Hero Section & Schedule Button
+   ========================================= */
+.clinical-hero {
+    position: relative; /* Required for absolute positioning of the button */
+    background: linear-gradient(135deg, var(--clinical-primary), var(--clinical-secondary));
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-schedule-btn {
+    position: absolute;
+    left: 40px; /* Fixed strictly to the left side */
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    color: var(--clinical-primary);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: var(--transition);
+}
+
+.hero-schedule-btn:hover {
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Mobile fix for Hero Button */
+@media (max-width: 768px) {
+    .hero-schedule-btn {
+        position: relative;
+        left: 0;
+        top: 0;
+        transform: none;
+        margin-top: 25px;
+    }
+    .hero-schedule-btn:hover {
+        transform: scale(1.05);
+    }
+}
+
+/* =========================================
+   Modal Window Styles
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6); /* Dark blue overlay */
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-container {
+    background: var(--card-bg);
+    width: 90%;
+    max-width: 700px;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.3s ease;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.modal-overlay.active .modal-container {
+    transform: translateY(0) scale(1);
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+html[dir="ltr"] .close-modal-btn {
+    right: auto;
+    left: 20px;
+}
+
+.close-modal-btn:hover {
+    color: #ef4444;
+}
+
+.modal-title {
+    text-align: center;
+    color: var(--clinical-primary);
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+}
+
+/* Tabs inside Modal */
+.schedule-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 15px;
+}
+
+.s-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.s-tab-btn:hover { background: #f8fafc; }
+.s-tab-btn.active {
+    background: #e0f2fe;
+    color: var(--clinical-primary);
+}
+
+/* Tab Content */
+.schedule-content { display: none; }
+.schedule-content.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+.schedule-placeholder {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 15px;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    gap: 15px;
+    text-align: center;
+    padding: 20px;
+}
+
+.schedule-placeholder i { font-size: 3.5rem; color: #94a3b8; }
+.schedule-placeholder p { font-size: 1.1rem; font-weight: 500; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.custom-nav-logo {
+    height: 45px; /* Adjust this to make it bigger/smaller in the navbar */
+    width: auto;
+    object-fit: contain;
+    border-radius: 8px; /* Optional: smooths edges if your logo is square */
+}
+
+/* =========================================
+   Responsive Design & Mobile Layouts
+   ========================================= */
+@media (max-width: 768px) {
+    /* Navbar compacting */
+    .clinical-navbar {
+        padding: 12px 15px;
+    }
+    
+    .nav-brand span {
+        display: none; /* Hide 'MedLogic' text next to logo */
+    }
+
+    .lang-toggle-btn span, 
+    .logout-btn span {
+        display: none; /* Icon only for top-nav controls */
+    }
+
+    .lang-toggle-btn, .logout-btn {
+        padding: 8px 10px;
+        gap: 0;
+    }
+
+    .nav-controls {
+        gap: 10px;
+    }
+
+    /* Hero Section compacting */
+    .clinical-hero {
+        padding: 35px 15px;
+        margin-bottom: 25px;
+        border-radius: 0 0 20px 20px;
+    }
+    
+    .clinical-hero h1 {
+        font-size: 1.6rem;
+    }
+    
+    .clinical-hero p {
+        font-size: 0.95rem;
+    }
+
+    .hero-schedule-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    /* Modules Section title compacting */
+    .section-title {
+        font-size: 1.5rem;
+    }
+    .section-subtitle {
+        font-size: 0.9rem;
+    }
+
+    /* Modals compacting */
+    .modal-container {
+        padding: 25px 20px;
+        width: 95%;
+    }
+
+    .modal-title {
+        font-size: 1.3rem;
+    }
+    
+    .s-tab-btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}

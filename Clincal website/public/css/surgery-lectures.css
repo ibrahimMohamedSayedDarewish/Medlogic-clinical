@@ -1,0 +1,215 @@
+/* css/surgery-lectures.css */
+
+.lectures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.lecture-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+}
+
+.lecture-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(15, 118, 110, 0.08); /* slight primary color shadow */
+    border-color: rgba(15, 118, 110, 0.2);
+}
+
+.lecture-card-content {
+    padding: 25px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.lecture-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+/* Editable title styles */
+.lecture-title-editable {
+    position: relative;
+}
+.lecture-title-input {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #2563eb;
+    background: transparent;
+    border: 1px dashed #2563eb;
+    border-radius: 4px;
+    text-align: center;
+    width: 90%;
+    padding: 2px 5px;
+    outline: none;
+}
+.edit-hint {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    display: block;
+    margin-top: 5px;
+}
+
+.lecture-card-footer {
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.lecture-card-footer div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Vibrant Badges */
+.chapter-badge {
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    color: white;
+}
+
+.exam-badge {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: white;
+}
+
+.week-badge {
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    color: white;
+}
+
+.lecture-big-icon {
+    font-size: 3.5rem;
+    color: var(--clinical-primary);
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+html.dark-theme .lecture-big-icon {
+    background: linear-gradient(135deg, #0c4a6e, #0284c7);
+    color: #bae6fd;
+}
+
+/* Premium Modal Form */
+.admin-form .form-group label {
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    display: block;
+}
+.admin-form .form-group input, .admin-form .form-group select {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0 !important;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+.admin-form .form-group input:focus, .admin-form .form-group select:focus {
+    border-color: var(--clinical-primary) !important;
+    background: white;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+html.dark-theme .admin-form .form-group input, html.dark-theme .admin-form .form-group select {
+    background: #1e293b;
+    border-color: #334155 !important;
+    color: white;
+}
+.admin-form .submit-btn {
+    background: linear-gradient(135deg, var(--clinical-primary), var(--clinical-secondary)) !important;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 15px -3px rgba(15, 118, 110, 0.3);
+}
+.admin-form .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px -5px rgba(15, 118, 110, 0.4);
+}
+
+/* Toast Notification */
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.custom-toast {
+    background: white;
+    color: var(--text-dark);
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: toastSlideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.custom-toast.error {
+    border-left: 5px solid #ef4444;
+}
+.custom-toast.success {
+    border-left: 5px solid #10b981;
+}
+@keyframes toastSlideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.admin-controls button {
+    background: rgba(245, 158, 11, 0.9); 
+    color: white; 
+    border: none; 
+    padding: 6px 8px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    transition: background 0.2s;
+}
+
+.admin-controls button.delete-btn {
+    background: rgba(239, 68, 68, 0.9);
+}
+.admin-controls button:hover {
+    filter: brightness(1.1);
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedLogic - GD Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/lecture-details.css">
+    <link rel="stylesheet" href="css/tab-tasks.css">
+    <link rel="stylesheet" href="css/tab-content.css">
+    <link rel="stylesheet" href="css/tab-notes.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="clinical-theme">
+
+    <nav class="clinical-navbar">
+        <div class="nav-brand" style="cursor:pointer;" onclick="window.location.href='index.html'">
+            <img src="MedLogic Logo 2.png" alt="MedLogic Logo" class="custom-nav-logo">
+            <span>MedLogic</span>
+        </div>
+        <div class="nav-controls">
+            <button id="theme-toggle-btn" class="lang-toggle-btn">
+                <i id="theme-icon" class="fas fa-moon"></i>
+                <span data-i18n="themeDark">الليلي</span>
+            </button>
+            <button id="lang-toggle-btn" class="lang-toggle-btn">
+                <i class="fas fa-globe"></i>
+                <span id="lang-text">English</span>
+            </button>
+            <button id="back-btn" class="logout-btn">
+                <i class="fas fa-arrow-right"></i>
+                <span data-i18n="backBtn">رجوع</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Lecture Hero -->
+    <header class="lecture-hero" id="lecture-hero">
+        <div class="lecture-hero-icon" id="lecture-hero-icon">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="lecture-hero-info">
+            <div class="lecture-hero-meta" id="lecture-hero-meta">
+                <span class="chapter-badge" id="hero-chapter">—</span>
+                <span class="exam-badge" id="hero-exam">—</span>
+                <span class="week-badge" id="hero-week">—</span>
+            </div>
+            <h1 id="lecture-hero-title">...</h1>
+            <div id="lecture-hero-tag" class="lecture-tag-display" style="display:none;"></div>
+        </div>
+    </header>
+
+    <!-- Tab Bar -->
+    <nav class="tab-bar" id="tab-bar">
+        <button class="tab-btn active" data-tab="tasks">
+            <i class="fas fa-tasks"></i>
+            <span class="tab-label-ar">المهام</span>
+            <span class="tab-label-en">Tasks</span>
+        </button>
+        <button class="tab-btn" data-tab="content">
+            <i class="fas fa-file-alt"></i>
+            <span class="tab-label-ar">المحتوى</span>
+            <span class="tab-label-en">Content</span>
+        </button>
+        <button class="tab-btn" data-tab="notes">
+            <i class="fas fa-sticky-note"></i>
+            <span class="tab-label-ar">الملاحظات</span>
+            <span class="tab-label-en">Notes</span>
+        </button>
+    </nav>
+
+    <!-- Tab Content Area -->
+    <main class="tab-content-area" id="tab-content-area">
+        <div id="tab-content-loader" class="tab-loader">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+        <div id="tab-content"></div>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script type="module" src="js/gd-details.js"></script>
+</body>
+</html>

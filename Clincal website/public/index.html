@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="homePageTitle">MedLogic - الرئيسية</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="clinical-theme">
+
+    <nav class="clinical-navbar">
+        <div class="nav-brand">
+            <img src="MedLogic Logo 2.png" alt="MedLogic Logo" class="custom-nav-logo">
+            <span>MedLogic</span>
+        </div>
+        <div class="nav-controls">
+            <button id="admin-panel-btn" class="lang-toggle-btn" style="display: none; border-color: #dc2626; color: #dc2626;">
+                <i class="fas fa-shield-alt"></i> <span data-i18n="adminPanel">لوحة الإدارة</span>
+            </button>
+
+            <button id="theme-toggle-btn" class="lang-toggle-btn">
+                <i id="theme-icon" class="fas fa-moon"></i> <span data-i18n="themeDark">الليلي</span>
+            </button>
+
+            <button id="lang-toggle-btn" class="lang-toggle-btn">
+                <i class="fas fa-globe"></i> <span id="lang-text">English</span>
+            </button>
+            
+            <div class="user-profile-badge">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <button id="logout-btn" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> <span data-i18n="logout">خروج</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="clinical-hero">
+        <div class="hero-content">
+            <h1 data-i18n="heroTitle"></h1>
+            <p data-i18n="heroSubtitle"></p>
+        </div>
+        
+        <button id="open-schedule-btn" class="hero-schedule-btn">
+            <i class="fas fa-calendar-alt"></i> <span data-i18n="scheduleBtn">الجدول</span>
+        </button>
+    </header>
+
+    <main class="modules-container">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="sectionTitle"></h2>
+            <p class="section-subtitle" data-i18n="sectionSubtitle"></p>
+        </div>
+
+        <div class="modules-grid" id="modules-grid">
+            <!-- Dynamic Modules will be loaded here -->
+        </div>
+    </main>
+
+    <div id="schedule-modal" class="modal-overlay">
+        <div class="modal-container">
+            <button id="close-schedule-btn" class="close-modal-btn">&times;</button>
+            <h2 class="modal-title" data-i18n="scheduleTitle">الجدول الأسبوعي</h2>
+            <div class="schedule-tabs">
+                <button class="s-tab-btn active" data-target="schedule-gen" data-i18n="systemGeneral">عام (General)</button>
+                <button class="s-tab-btn" data-target="schedule-nat" data-i18n="systemNational">أهلية (National)</button>
+            </div>
+            <div class="schedule-content active" id="schedule-gen">
+                <div class="schedule-placeholder">
+                    <i class="fas fa-calendar-alt"></i>
+                    <p data-i18n="scheduleGenText"></p>
+                </div>
+            </div>
+            <div class="schedule-content" id="schedule-nat">
+                <div class="schedule-placeholder">
+                    <i class="far fa-calendar-check"></i>
+                    <p data-i18n="scheduleNatText"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="module-edit-modal" class="modal-overlay">
+        <div class="modal-container" style="max-width: 500px;">
+            <button id="close-module-edit-btn" class="close-modal-btn">&times;</button>
+            <h2 class="modal-title" id="module-modal-title">إضافة/تعديل قسم</h2>
+            <form id="module-edit-form" class="admin-form" style="display: flex; flex-direction: column; gap: 1rem; text-align: left; direction: ltr;">
+                <input type="hidden" id="module-edit-doc-id">
+                <div class="form-group">
+                    <label>Module ID (URL identifier, e.g. internal):</label>
+                    <input type="text" id="module-edit-id" required style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
+                </div>
+                <div class="form-group">
+                    <label>Module Name:</label>
+                    <input type="text" id="module-edit-name" required style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
+                </div>
+                <div class="form-group">
+                    <label>Icon Type:</label>
+                    <select id="module-edit-icon-type" required style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
+                        <option value="icon">FontAwesome Icon Class</option>
+                        <option value="image">Image URL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Icon/Image Value (e.g. fas fa-stethoscope):</label>
+                    <input type="text" id="module-edit-icon-val" required style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
+                </div>
+                <div class="form-group">
+                    <label>Icon Background Color / Theme Class:</label>
+                    <input type="text" id="module-edit-color" placeholder="e.g. #2563eb or medicine-icon" required style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
+                </div>
+                <button type="submit" class="submit-btn" style="width: 100%; margin-top: 1rem; padding: 0.75rem; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer;">حفظ (Save)</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/index.js"></script>
+</body>
+</html>

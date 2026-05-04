@@ -1,0 +1,314 @@
+/* css/lecture-details.css */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+/* ========== LECTURE HERO ========== */
+.lecture-hero {
+    background: linear-gradient(135deg, var(--clinical-primary), var(--clinical-secondary));
+    color: white;
+    padding: 30px 5%;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.lecture-hero-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    backdrop-filter: blur(10px);
+}
+
+.lecture-hero-info {
+    flex: 1;
+}
+
+.lecture-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.lecture-hero-meta .chapter-badge,
+.lecture-hero-meta .exam-badge,
+.lecture-hero-meta .week-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lecture-hero-meta .chapter-badge {
+    background: rgba(168, 85, 247, 0.3);
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    color: white;
+}
+.lecture-hero-meta .exam-badge {
+    background: rgba(245, 158, 11, 0.3);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: white;
+}
+.lecture-hero-meta .week-badge {
+    background: rgba(6, 182, 212, 0.3);
+    border: 1px solid rgba(6, 182, 212, 0.5);
+    color: white;
+}
+
+#lecture-hero-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.lecture-tag-display {
+    margin-top: 8px;
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* ========== TAB BAR ========== */
+.tab-bar {
+    display: flex;
+    background: var(--card-bg);
+    border-bottom: 2px solid var(--card-border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    width: 100%;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 8px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex: 1;          /* ← each tab takes equal width */
+    min-width: 0;     /* ← allow shrinking on small screens */
+}
+
+.tab-btn i {
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+}
+
+.tab-btn:hover {
+    color: var(--clinical-primary);
+    background: rgba(15, 118, 110, 0.05);
+}
+
+.tab-btn.active {
+    color: var(--clinical-primary);
+    border-bottom-color: var(--clinical-primary);
+    background: rgba(15, 118, 110, 0.05);
+}
+
+.tab-btn.active i {
+    transform: translateY(-2px);
+}
+
+/* Show Arabic label by default (RTL), English in LTR */
+.tab-label-en { display: none; }
+.tab-label-ar { display: block; }
+
+html[dir="ltr"] .tab-label-en { display: block; }
+html[dir="ltr"] .tab-label-ar { display: none; }
+
+/* ========== TAB CONTENT AREA ========== */
+.tab-content-area {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+    min-height: calc(100vh - 300px);
+}
+
+.tab-loader {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 2rem;
+}
+
+/* ========== TOAST ========== */
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.custom-toast {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    padding: 14px 22px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    animation: toastIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    pointer-events: all;
+}
+.custom-toast.success { border-left: 4px solid #10b981; }
+.custom-toast.error   { border-left: 4px solid #ef4444; }
+.custom-toast.info    { border-left: 4px solid #3b82f6; }
+
+@keyframes toastIn {
+    from { opacity:0; transform: translateY(30px) scale(0.9); }
+    to   { opacity:1; transform: translateY(0)    scale(1);   }
+}
+
+/* ========== SHARED TAB COMPONENTS (Admin & Editor) ========== */
+.notes-admin-zone {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+}
+
+.notes-title-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--card-border);
+    background: var(--clinical-bg);
+    color: var(--text-dark);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.notes-title-input:focus {
+    border-color: var(--clinical-primary);
+    background: var(--card-bg);
+}
+
+.notes-save-btn {
+    background: linear-gradient(135deg, var(--clinical-primary), var(--clinical-secondary));
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(15,118,110,0.2);
+}
+
+.notes-save-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.notes-save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.notes-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1.5px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.notes-btn:hover {
+    background: rgba(15, 118, 110, 0.1);
+    color: var(--clinical-primary);
+    border-color: var(--clinical-primary);
+}
+
+.notes-btn.active {
+    background: var(--clinical-primary);
+    color: white;
+    border-color: var(--clinical-primary);
+}
+
+.notes-btn.danger {
+    color: #ef4444;
+}
+
+.notes-btn.danger:hover {
+    background: #fee2e2;
+    border-color: #ef4444;
+}
+
+/* Modal Overlay Base */
+.ct-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 640px) {
+    .lecture-hero {
+        padding: 20px 15px;
+        gap: 15px;
+    }
+    #lecture-hero-title { font-size: 1.3rem; }
+    .lecture-hero-icon { width: 60px; height: 60px; font-size: 1.6rem; }
+    .tab-btn { padding: 12px 14px; min-width: 65px; font-size: 0.7rem; }
+}

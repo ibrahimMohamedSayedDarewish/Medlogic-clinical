@@ -1,0 +1,478 @@
+/* css/tab-tasks.css */
+
+/* ========== TASKS LAYOUT ========== */
+.tasks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* ========== SECTION CARD ========== */
+.tasks-section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+.tasks-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.tasks-section-header i {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    background: linear-gradient(135deg, var(--clinical-primary), var(--clinical-secondary));
+    color: white;
+    flex-shrink: 0;
+}
+
+.tasks-section-header h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* ========== TODO ITEMS ========== */
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--clinical-bg);
+    border: 1px solid var(--card-border);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.todo-item:hover {
+    transform: translateX(-3px);
+    border-color: var(--clinical-primary);
+    box-shadow: 0 4px 12px rgba(15,118,110,0.1);
+}
+
+.todo-item.locked {
+    cursor: default;
+    opacity: 0.85;
+    border-color: rgba(15,118,110,0.3);
+    background: rgba(15,118,110,0.04);
+}
+.todo-item.locked:hover {
+    transform: none;
+}
+
+.todo-item.colleague-item {
+    background: linear-gradient(135deg, rgba(15,118,110,0.06), rgba(8,145,178,0.06));
+    border-color: rgba(15,118,110,0.25);
+    order: -1; /* always first */
+}
+
+/* Custom Checkbox */
+.todo-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+    background: white;
+}
+
+html.dark-theme .todo-checkbox {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+.todo-checkbox.checked {
+    background: linear-gradient(135deg, var(--clinical-primary), var(--clinical-secondary));
+    border-color: transparent;
+}
+
+.todo-checkbox.checked i {
+    display: block;
+    color: white;
+    font-size: 0.75rem;
+}
+
+.todo-checkbox i { display: none; }
+
+.todo-item-content {
+    flex: 1;
+}
+
+.todo-item-label {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-dark);
+    display: block;
+}
+
+.todo-item-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    display: block;
+}
+
+.todo-item-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Colleague admin badge */
+.colleague-admin-badge {
+    font-size: 0.7rem;
+    background: rgba(15,118,110,0.12);
+    color: var(--clinical-primary);
+    border: 1px solid rgba(15,118,110,0.25);
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ========== TAG SECTION ========== */
+.tag-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.tag-input {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--card-border);
+    background: var(--clinical-bg);
+    color: var(--text-dark);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.tag-input:focus {
+    outline: none;
+    border-color: var(--clinical-primary);
+    box-shadow: 0 0 0 3px rgba(15,118,110,0.15);
+}
+
+.tag-save-btn {
+    background: linear-gradient(135deg, var(--clinical-primary), var(--clinical-secondary));
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tag-save-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.tag-preview {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.tag-chip:hover { transform: scale(1.05); }
+
+.tag-chip.hard    { background: linear-gradient(135deg,#fee2e2,#fecaca); color:#dc2626; }
+.tag-chip.easy    { background: linear-gradient(135deg,#d1fae5,#a7f3d0); color:#059669; }
+.tag-chip.important { background: linear-gradient(135deg,#fef3c7,#fde68a); color:#d97706; }
+.tag-chip.default { background: linear-gradient(135deg,#e0f2fe,#bae6fd); color:#0284c7; }
+
+/* ========== POMODORO ========== */
+.pomodoro-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* Setup form */
+.pomo-setup {
+    background: var(--clinical-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 220px;
+    flex: 1;
+}
+
+.pomo-setup h4 {
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0 0 4px;
+}
+
+.pomo-setup label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 3px;
+}
+
+.pomo-setup input[type="number"],
+.pomo-setup input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-dark);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: border-color 0.3s;
+}
+
+.pomo-setup input:focus {
+    outline: none;
+    border-color: var(--clinical-primary);
+}
+
+.pomo-btn {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: none;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+}
+
+.pomo-btn.primary {
+    background: linear-gradient(135deg, var(--clinical-primary), var(--clinical-secondary));
+    color: white;
+}
+
+.pomo-btn.secondary {
+    background: transparent;
+    border: 2px solid var(--card-border);
+    color: var(--text-muted);
+}
+
+.pomo-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* Session name inputs */
+.session-names-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.session-name-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.session-name-input input {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-dark);
+    font-size: 0.85rem;
+    font-family: 'Tajawal', sans-serif;
+}
+
+/* Clock + Sessions */
+.pomo-active {
+    flex: 2;
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* SVG Clock */
+.pomo-clock-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    position: relative;  /* anchor for the label overlay */
+}
+
+/* This wrapper holds both the SVG and the centered label */
+.pomo-clock-face {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+}
+
+.pomo-clock-svg {
+    display: block;
+    width: 200px;
+    height: 200px;
+}
+
+.pomo-clock-svg circle {
+    fill: none;
+    stroke-width: 12;
+}
+
+.clock-bg-circle {
+    stroke: var(--card-border);
+}
+
+.clock-progress-circle {
+    stroke: url(#clockGradient);
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 0.9s linear;
+}
+
+/* Centered countdown — sits on top of the SVG */
+.clock-center-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+}
+
+.clock-time-display {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1;
+}
+
+.clock-session-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.pomo-controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* Sessions List */
+.pomo-sessions-list {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pomo-session-item {
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--card-border);
+    background: var(--card-bg);
+    transition: all 0.3s;
+}
+
+.pomo-session-item.active-session {
+    border-color: var(--clinical-primary);
+    background: linear-gradient(135deg, rgba(15,118,110,0.08), rgba(8,145,178,0.08));
+    box-shadow: 0 4px 15px rgba(15,118,110,0.15);
+}
+
+.pomo-session-item.done-session {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.pomo-session-name {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.pomo-session-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+.pomo-session-item.active-session .pomo-session-name {
+    color: var(--clinical-primary);
+}
+
+/* Break indicator */
+.pomo-break-banner {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-weight: 800;
+    text-align: center;
+    font-size: 1rem;
+    animation: pulse 1.5s ease infinite;
+}
+@keyframes pulse {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.7; }
+}
+
+@media (max-width: 640px) {
+    .pomodoro-layout { flex-direction: column; }
+    .pomo-clock-face { width: 160px; height: 160px; }
+    .pomo-clock-svg  { width: 160px; height: 160px; }
+    .clock-time-display { font-size: 1.8rem; }
+    .clock-center-label { width: 160px; height: 160px; }
+}

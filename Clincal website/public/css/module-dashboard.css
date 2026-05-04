@@ -1,0 +1,16 @@
+/* css/module-dashboard.css */
+
+.card-description {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: auto;
+    line-height: 1.4;
+    padding: 0 10px;
+}
+
+/* Adjust card to have space for description */
+.module-card.with-desc .card-title {
+    margin-bottom: 5px;
+}
